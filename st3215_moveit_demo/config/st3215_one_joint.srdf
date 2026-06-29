@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<robot name="st3215_one_joint">
+  <group name="motor">
+    <joint name="motor_joint"/>
+  </group>
+  <group_state name="zero" group="motor">
+    <joint name="motor_joint" value="0"/>
+  </group_state>
+  <group_state name="left" group="motor">
+    <joint name="motor_joint" value="0.6"/>
+  </group_state>
+  <group_state name="right" group="motor">
+    <joint name="motor_joint" value="-0.6"/>
+  </group_state>
+  <disable_collisions link1="base_link" link2="motor_link" reason="Adjacent"/>
+</robot>

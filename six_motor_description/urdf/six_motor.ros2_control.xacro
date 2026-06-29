@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="six_motor_ros2_control" params="use_gazebo">
+    <ros2_control name="ThreeMotorSystem" type="system">
+      <hardware>
+        <xacro:if value="${use_gazebo}">
+          <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${use_gazebo}">
+          <!--
+            Im realen Modus übernimmt zunächst unser Python-Action-Server
+            die Hardware. Ein C++ ros2_control-Plugin kann später hier
+            eingesetzt werden, ohne das restliche Robotermodell zu ändern.
+          -->
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:unless>
+      </hardware>
+
+      <joint name="motor_joint_1">
+        <command_interface name="position">
+          <param name="min">-1.0</param>
+          <param name="max">1.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="motor_joint_2">
+        <command_interface name="position">
+          <param name="min">-1.0</param>
+          <param name="max">1.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="motor_joint_3">
+        <command_interface name="position">
+          <param name="min">-1.0</param>
+          <param name="max">1.0</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+
+    <xacro:if value="${use_gazebo}">
+      <gazebo>
+        <plugin filename="libgazebo_ros2_control.so"
+                name="gazebo_ros2_control">
+          <parameters>$(find six_motor_gazebo)/config/controllers.yaml</parameters>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+</robot>

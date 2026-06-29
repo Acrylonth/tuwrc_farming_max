@@ -1,0 +1,26 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+.colcon/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local/editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# OS metadata
+.DS_Store
+Thumbs.db

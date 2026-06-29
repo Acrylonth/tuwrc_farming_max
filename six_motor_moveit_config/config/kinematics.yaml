@@ -1,0 +1,4 @@
+# Aktuell wird direkt im Gelenkraum geplant.
+# Ein IK-Solver ist erst nötig, wenn später eine Greifer-Pose im Raum geplant
+# werden soll.
+so101_arm: {}

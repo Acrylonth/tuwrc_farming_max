@@ -1,0 +1,40 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    sim_motor_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_local_topics: true
+
+sim_motor_controller:
+  ros__parameters:
+    joints:
+      - motor_joint_1
+      - motor_joint_2
+      - motor_joint_3
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 1.0
+      motor_joint_1:
+        trajectory: 0.10
+        goal: 0.05
+      motor_joint_2:
+        trajectory: 0.10
+        goal: 0.05
+      motor_joint_3:
+        trajectory: 0.10
+        goal: 0.05

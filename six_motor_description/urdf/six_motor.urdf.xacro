@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="three_motor_robot">
+  <!--
+    use_gazebo=false: Modell für RViz/MoveIt/echte Hardware.
+    use_gazebo=true:  zusätzlich Gazebo-ros2_control laden.
+  -->
+  <xacro:arg name="use_gazebo" default="false"/>
+
+  <xacro:include filename="$(find six_motor_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find six_motor_description)/urdf/six_motor.ros2_control.xacro"/>
+
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.025"/>
+      <mass value="0.30"/>
+      <inertia ixx="0.00025" ixy="0" ixz="0"
+               iyy="0.00025" iyz="0" izz="0.00040"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.025"/>
+      <geometry>
+        <cylinder radius="0.055" length="0.05"/>
+      </geometry>
+      <material name="motor_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025"/>
+      <geometry>
+        <cylinder radius="0.055" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="motor_joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0.055" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0" upper="1.0" effort="4.0" velocity="0.8"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="link_1">
+    <inertial>
+      <origin xyz="0.09 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.00002" ixy="0" ixz="0"
+               iyy="0.00050" iyz="0" izz="0.00050"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.09 0 0"/>
+      <geometry>
+        <box size="0.18 0.035 0.035"/>
+      </geometry>
+      <material name="arm_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0.09 0 0"/>
+      <geometry>
+        <box size="0.18 0.035 0.035"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="motor_joint_2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0.18 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0" upper="1.0" effort="4.0" velocity="0.8"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="link_2">
+    <inertial>
+      <origin xyz="0.08 0 0"/>
+      <mass value="0.08"/>
+      <inertia ixx="0.00002" ixy="0" ixz="0"
+               iyy="0.00035" iyz="0" izz="0.00035"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.08 0 0"/>
+      <geometry><box size="0.16 0.032 0.032"/></geometry>
+      <material name="arm_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0.08 0 0"/>
+      <geometry><box size="0.16 0.032 0.032"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="motor_joint_3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="0.16 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.0" upper="1.0" effort="4.0" velocity="0.8"/>
+    <dynamics damping="0.15" friction="0.05"/>
+  </joint>
+
+  <link name="link_3">
+    <inertial>
+      <origin xyz="0.07 0 0"/>
+      <mass value="0.06"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0"
+               iyy="0.00022" iyz="0" izz="0.00022"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.07 0 0"/>
+      <geometry><box size="0.14 0.028 0.028"/></geometry>
+      <material name="arm_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0.07 0 0"/>
+      <geometry><box size="0.14 0.028 0.028"/></geometry>
+    </collision>
+  </link>
+
+  <xacro:six_motor_ros2_control use_gazebo="$(arg use_gazebo)"/>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  <gazebo reference="link_1">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  <gazebo reference="link_2">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  <gazebo reference="link_3">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+</robot>

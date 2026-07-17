@@ -1,6 +1,6 @@
 # ST3215 MoveIt 2 Demo
 
-Diese ROS-2-Humble-Anwendung steuert einen einzelnen ST3215/Feetech-Servo
+Diese ROS-2-Jazzy-Anwendung steuert einen einzelnen ST3215/Feetech-Servo
 über MoveIt 2.
 
 Der beim Start gelesene Servo-Schritt wird als `0 rad` verwendet. MoveIt darf
@@ -24,14 +24,14 @@ python3 /home/max/motor_control.py --port /dev/ttyACM0 --id 1 --jog -800
 
 ```bash
 sudo apt update
-sudo apt install ros-humble-moveit ros-humble-control-msgs ros-humble-xacro python3-serial
+sudo apt install ros-jazzy-moveit ros-jazzy-control-msgs ros-jazzy-xacro python3-serial
 ```
 
 ## Bauen
 
 ```bash
 cd /home/max/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --packages-select st3215_moveit_demo
 source install/setup.bash
 ```

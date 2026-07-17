@@ -14,7 +14,7 @@ SIX_MOTOR_TUTORIAL.md
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -106,7 +106,7 @@ In zweitem Terminal:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 
 ros2 run six_motor_bringup save_current_pose meine_pose
@@ -204,7 +204,7 @@ In zweitem Terminal:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 
 ros2 node list | grep six_motor

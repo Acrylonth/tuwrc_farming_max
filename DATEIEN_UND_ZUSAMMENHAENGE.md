@@ -303,7 +303,7 @@ Workspace bauen:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --packages-select \
   lerobot_description \
   six_motor_driver \

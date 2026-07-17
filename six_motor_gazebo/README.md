@@ -8,7 +8,7 @@ Gelenke heißen `motor_joint_1`, `motor_joint_2` und `motor_joint_3`.
 - `config/controllers.yaml`: konfiguriert zwei Standardcontroller:
   - `joint_state_broadcaster` liest die simulierten Gelenkpositionen.
   - `sim_motor_controller` nimmt `FollowJointTrajectory`-Ziele an.
-- `worlds/empty.world`: Boden, Licht und Physik-Zeitschritt.
+- `worlds/empty.sdf`: Boden, Licht und Physik-Zeitschritt.
 - `launch/simulation.launch.py`: startet Gazebo, lädt das URDF, spawnt den
   Roboter und aktiviert beide Controller.
 - `joint_state_relay.py`: kopiert den simulierten Zustand auf `/joint_states`,
@@ -28,10 +28,15 @@ der echte Treiber.
 
 ```bash
 sudo apt install \
-  ros-humble-ros2-control \
-  ros-humble-ros2-controllers \
-  ros-humble-gazebo-ros2-control
+  ros-jazzy-ros2-control \
+  ros-jazzy-ros2-controllers \
+  ros-jazzy-ros-gz \
+  ros-jazzy-gz-ros2-control
 ```
+
+Unter Jazzy wird das neue Gazebo ("gz sim", Version Harmonic) verwendet,
+nicht mehr Gazebo Classic. `ros-jazzy-ros-gz` installiert den Simulator
+samt ROS-Bridge automatisch mit.
 
 ## Test
 

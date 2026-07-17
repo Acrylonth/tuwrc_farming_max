@@ -4,7 +4,7 @@
     <ros2_control name="ThreeMotorSystem" type="system">
       <hardware>
         <xacro:if value="${use_gazebo}">
-          <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
         </xacro:if>
         <xacro:unless value="${use_gazebo}">
           <!--
@@ -44,8 +44,8 @@
 
     <xacro:if value="${use_gazebo}">
       <gazebo>
-        <plugin filename="libgazebo_ros2_control.so"
-                name="gazebo_ros2_control">
+        <plugin filename="gz_ros2_control-system"
+                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
           <parameters>$(find six_motor_gazebo)/config/controllers.yaml</parameters>
         </plugin>
       </gazebo>

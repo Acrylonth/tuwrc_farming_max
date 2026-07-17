@@ -21,14 +21,14 @@ def generate_launch_description():
         get_package_share_directory("six_motor_description")
     )
     gazebo_share = Path(get_package_share_directory("six_motor_gazebo"))
-    gazebo_ros_share = Path(get_package_share_directory("gazebo_ros"))
+    ros_gz_sim_share = Path(get_package_share_directory("ros_gz_sim"))
 
     xacro_file = description_share / "urdf" / "six_motor.urdf.xacro"
-    world_file = gazebo_share / "worlds" / "empty.world"
+    world_file = gazebo_share / "worlds" / "empty.sdf"
 
-    # Gazebo braucht zwingend die Variante mit gazebo_ros2_control.
+    # Gazebo braucht zwingend die Variante mit gz_ros2_control.
     # Im Sim-/Mirror-Bringup veröffentlicht MoveIt parallel ein URDF ohne
-    # Gazebo-Plugin auf /robot_description. Deshalb darf spawn_entity nicht
+    # Gazebo-Plugin auf /robot_description. Deshalb darf der Spawn nicht
     # dieses Topic verwenden, sondern erhält eine eigene erzeugte URDF-Datei.
     gazebo_robot_description = xacro.process_file(
         str(xacro_file),
@@ -45,9 +45,20 @@ def generate_launch_description():
 
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            str(gazebo_ros_share / "launch" / "gazebo.launch.py")
+            str(ros_gz_sim_share / "launch" / "gz_sim.launch.py")
         ),
-        launch_arguments={"world": str(world_file)}.items(),
+        # -r: Simulation direkt starten (nicht pausiert), sonst liefern
+        # die Controller keine Zustände und die Spawner scheinen zu hängen.
+        launch_arguments={"gz_args": f"-r -v 1 {world_file}"}.items(),
+    )
+
+    # Die Simulationsuhr muss nach ROS gebrückt werden, damit alle Nodes
+    # mit use_sim_time:=true eine gültige Zeitquelle haben.
+    clock_bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"],
+        output="screen",
     )
 
     robot_state_publisher = Node(
@@ -62,12 +73,12 @@ def generate_launch_description():
     )
 
     spawn_robot = Node(
-        package="gazebo_ros",
-        executable="spawn_entity.py",
+        package="ros_gz_sim",
+        executable="create",
         arguments=[
             "-file",
             temporary_urdf.name,
-            "-entity",
+            "-name",
             "three_motor_robot",
         ],
         output="screen",
@@ -114,6 +125,7 @@ def generate_launch_description():
                 "joint_states_output", default_value="/joint_states"
             ),
             gazebo,
+            clock_bridge,
             robot_state_publisher,
             spawn_robot,
             RegisterEventHandler(

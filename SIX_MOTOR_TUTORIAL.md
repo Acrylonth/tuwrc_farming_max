@@ -44,7 +44,7 @@ Die Gelenke heißen in ROS/MoveIt:
 
 ### 3.1 Benötigte Software
 
-Voraussetzung ist ROS 2 Humble.
+Voraussetzung ist ROS 2 Jazzy (Ubuntu 24.04).
 
 Falls Pakete fehlen, diese installieren:
 
@@ -53,11 +53,22 @@ sudo apt update
 sudo apt install \
   python3-colcon-common-extensions \
   python3-pyqt5 \
-  ros-humble-moveit \
-  ros-humble-xacro \
-  ros-humble-robot-state-publisher \
-  ros-humble-joint-state-publisher-gui \
-  ros-humble-rviz2
+  python3-serial \
+  ros-jazzy-moveit \
+  ros-jazzy-xacro \
+  ros-jazzy-robot-state-publisher \
+  ros-jazzy-joint-state-publisher-gui \
+  ros-jazzy-rviz2
+```
+
+Nur wenn zusätzlich die Gazebo-Simulation genutzt werden soll:
+
+```bash
+sudo apt install \
+  ros-jazzy-ros2-control \
+  ros-jazzy-ros2-controllers \
+  ros-jazzy-ros-gz \
+  ros-jazzy-gz-ros2-control
 ```
 
 ### 3.2 Workspace kopieren
@@ -84,7 +95,7 @@ Danach sollte die Struktur so aussehen:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 
 colcon build --packages-select \
   lerobot_description \
@@ -99,7 +110,7 @@ In jedem neuen Terminal:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -127,6 +138,15 @@ export PORT=/dev/ttyACM1
 
 Wenn kein Port erscheint, ist der USB-Adapter nicht in Ubuntu sichtbar. Bei
 WSL muss das USB-Gerät zuerst unter Windows an WSL weitergereicht werden.
+
+Auf einem frisch installierten Ubuntu fehlt dem Benutzer meist noch das Recht,
+serielle Ports zu öffnen ("Permission denied" beim Start des Treibers):
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+Danach einmal ab- und wieder anmelden (oder neu starten).
 
 ## 5. Servo-IDs prüfen
 

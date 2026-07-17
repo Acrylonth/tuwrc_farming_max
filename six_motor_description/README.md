@@ -24,7 +24,7 @@ RViz, MoveIt, Gazebo und der reale Roboter dasselbe Grundmodell. Der Parameter
 
 ```bash
 cd /home/max/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --packages-select six_motor_description
 source install/setup.bash
 ros2 launch six_motor_description view_model.launch.py

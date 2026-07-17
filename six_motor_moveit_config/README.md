@@ -13,7 +13,7 @@ Ausführliches Tutorial:
 
 ```bash
 cd ~/ros2_ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 export PORT=/dev/ttyACM1
 

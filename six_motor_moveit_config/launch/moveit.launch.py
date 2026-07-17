@@ -60,6 +60,20 @@ def launch_setup(context):
         {"use_sim_time": use_sim_time},
     ]
 
+    # RViz bekommt bewusst nur ein Teilset der MoveIt-Parameter.
+    # Die joint_limits dürfen nicht dabei sein: Die MotionPlanning-Anzeige
+    # synchronisiert Parameter mit move_group nach und löst mit den
+    # numerischen Gelenknamen ('1'..'6') unter Jazzy einen Typkonflikt aus
+    # ("is of type double, setting it to string is not allowed"), wodurch
+    # das Robotermodell in RViz nie erscheint. Limits erzwingt move_group.
+    rviz_parameters = [
+        moveit_config.robot_description,
+        moveit_config.robot_description_semantic,
+        moveit_config.robot_description_kinematics,
+        moveit_config.planning_pipelines,
+        {"use_sim_time": use_sim_time},
+    ]
+
     return [
         Node(
             package="robot_state_publisher",
@@ -104,7 +118,7 @@ def launch_setup(context):
             package="rviz2",
             executable="rviz2",
             arguments=["-d", str(moveit_share / "config" / "moveit.rviz")],
-            parameters=common_parameters,
+            parameters=rviz_parameters,
             output="screen",
         ),
     ]

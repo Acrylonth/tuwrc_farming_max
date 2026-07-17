@@ -61,6 +61,17 @@ sudo apt install \
   ros-jazzy-rviz2
 ```
 
+Der Treiber braucht außerdem die Python-Bibliothek `st3215` (Ansteuerung der
+Feetech-Servos). Sie kommt über pip, nicht über apt:
+
+```bash
+pip3 install --user --break-system-packages st3215
+```
+
+(`--break-system-packages` ist ab Ubuntu 24.04 nötig, damit pip außerhalb
+von apt installieren darf. Alternativ kann die Bibliothek als Ordner unter
+`~/libs/python-st3215` liegen – der Treiber sucht dort automatisch.)
+
 Nur wenn zusätzlich die Gazebo-Simulation genutzt werden soll:
 
 ```bash
